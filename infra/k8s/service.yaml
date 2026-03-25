@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: boring-aditi-0addf7aeae-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: boring-aditi-0addf7aeae
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

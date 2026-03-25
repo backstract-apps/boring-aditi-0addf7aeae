@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: boring-aditi-0addf7aeae-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-1837a1-coll-16b43f3f8b5d466fabf8e880ddc57a06/ # e.g. /infallible-naveen-... boring-aditi-0addf7aeae/
+  scaleTargetRef:
+    name: boring-aditi-0addf7aeae-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: boring-aditi-0addf7aeae-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
